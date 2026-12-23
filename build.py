@@ -59,99 +59,108 @@ def heading(t, name, command):
     return sq(24, 22, 12, t["levels"][4]) + text(44, 33, name, t["ink"], 16, 700) + text(54 + len(name) * 10, 33, command, t["dim"], 13)
 
 
-def hero(t):
+def hero(t, phone=False):
     """The logo on its cream ground, with its pink squares building at the sides."""
     logo = base64.b64encode(open("logo.jpg", "rb").read()).decode()
-    body = [f'<rect x="1" y="1" width="838" height="398" rx="9" fill="#fdf9ee"/>',
-            f'<image x="150" y="4" width="540" height="392" href="data:image/jpeg;base64,{logo}"/>']
+    w, h = (420, 306) if phone else (840, 400)
+    box = (0, 0, 420, 306) if phone else (150, 4, 540, 392)
+    body = [f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="9" fill="#fdf9ee"/>',
+            f'<image x="{box[0]}" y="{box[1]}" width="{box[2]}" height="{box[3]}" href="data:image/jpeg;base64,{logo}"/>']
     shades = ["#e8a19f", "#c96a70", "#a9777a", "#f2cfc9"]
-    spots = [(0, 1), (1, 0), (1, 2), (2, 1), (3, 3), (0, 4), (2, 5)]
+    spots = [(0, 1), (1, 0), (1, 2), (2, 1)] if phone else [(0, 1), (1, 0), (1, 2), (2, 1), (3, 3), (0, 4), (2, 5)]
+    gap, edge = (18, 14) if phone else (27, 34)
     for i, (c, r) in enumerate(spots):
-        size = 18 if i % 2 else 13
-        body.append(sq(34 + c * 27, 36 + r * 27, size, shades[i % 4], i * .18))
-        body.append(sq(806 - size - c * 27, 364 - size - r * 27, size, shades[(i + 1) % 4], i * .18))
-    return card(840, 400, "".join(body), t, "Digital Builds: ideas, code, real solutions")
+        size = (12 if i % 2 else 9) if phone else (18 if i % 2 else 13)
+        body.append(sq(edge + c * gap, edge + r * gap, size, shades[i % 4], i * .18))
+        body.append(sq(w - size - edge - c * gap, h - size - edge - r * gap, size, shades[(i + 1) % 4], i * .18))
+    return card(w, h, "".join(body), t, "Digital Builds: ideas, code, real solutions")
 
 
-def log(t):
-    body = [heading(t, "log", "git log --graph")]
-    rows = PROJECTS[:6]
-    body.append(f'<path d="M30 66V{66 + 30 * (len(rows) - 1)}" stroke="{t["levels"][2]}" stroke-width="2"/>')
-    for i, (_, title, desc, _, month) in enumerate(rows):
-        y = 66 + i * 30
-        when = dt.datetime.strptime(month, "%Y-%m").strftime("%b %Y")
-        body.append(sq(24, y - 6, 12, t["levels"][4], i * .15))
-        body.append(text(50, y + 5, title, t["ink"], 14, 700))
-        body.append(text(230, y + 5, " ".join(desc), t["dim"], 13))
-        body.append(text(816, y + 5, when, t["dim"], 12, anchor="end"))
-    return card(840, 240, "".join(body), t, "Projects published: " + ", ".join(p[1] for p in rows))
-
-
-def stack(t):
+def stack(t, phone=False):
+    w, per, step = (420, 3, 126) if phone else (840, 6, 133)
     body = [heading(t, "stack", "ls ~/stack")]
     names = ["HTML", "CSS", "JavaScript", "Three.js", "SVG", "Python"]
     for i, n in enumerate(names):
-        x = 24 + i * 134
-        for k in range(9):
-            body.append(sq(x + 37 + (k % 3) * 14, 56 + (k // 3) * 14, 12, t["levels"][1 + (k + i) % 4], i * .1 + k * .03))
-        body.append(text(x + 57, 122, n, t["ink"], 13, 700, "middle"))
-    return card(840, 142, "".join(body), t, "Tools: " + ", ".join(names))
+        x, y = 24 + (i % per) * step, 56 + (i // per) * 36
+        body.append(sq(x, y, 14, t["levels"][2 + i % 3], i * .15))
+        body.append(text(x + 22, y + 12, n, t["ink"], 15 if phone else 14, 700))
+    return card(w, 134 if phone else 96, "".join(body), t, "Tools: " + ", ".join(names))
 
 
-def stats(t, data):
-    body = [heading(t, "stats", "gh repo list")]
-    days = data.get("days") or []
+def streak(days):
     best = run = 0
     for _, n in days:
         run = run + 1 if n else 0
         best = max(best, run)
-    numbers = [(len(PROJECTS), "projects"),
-               (data.get("total", "-"), "contributions this year"),
-               (best if days else "-", "longest streak, days")]
+    return best
+
+
+def stats(t, data, phone=False):
+    days = data.get("days") or []
+    w = 420 if phone else 840
+    body = [heading(t, "stats", "gh repo list")]
+    numbers = [(len(PROJECTS), "projects"), (data.get("total", "-"), "contributions"),
+               (streak(days) if days else "-", "day best streak")]
     for i, (value, label) in enumerate(numbers):
-        y = 82 + i * 48
-        body.append(text(24, y, value, t["levels"][4], 30, 700))
-        body.append(text(120, y - 4, label, t["dim"], 13))
+        x, y = (24 + i * 136, 88) if phone else (24, 82 + i * 48)
+        body.append(text(x, y, value, t["levels"][4], 32, 700))
+        body.append(text(x if phone else 110, y + 20 if phone else y - 4, label, t["dim"], 12 if phone else 14))
     langs = data["languages"]
     total = sum(v for _, v in langs) or 1
     cells = []
     for i, (_, v) in enumerate(langs):
         cells += [i] * round(v / total * 100)
     cells = (cells + [0] * 100)[:100]
+    gx, gy, lx, rx = (24, 136, 196, 396) if phone else (440, 56, 604, 816)
     for k, i in enumerate(cells):
-        body.append(sq(440 + (k % 10) * 14, 56 + (k // 10) * 14, 12, t["langs"][i], k * .012))
+        body.append(sq(gx + (k % 10) * 14, gy + (k // 10) * 14, 12, t["langs"][i], k * .012))
     for i, (name, v) in enumerate(langs):
-        y = 72 + i * 26
-        body.append(sq(604, y - 10, 11, t["langs"][i]))
-        body.append(text(624, y, name, t["ink"], 13))
-        body.append(text(816, y, f"{v / total:.0%}", t["dim"], 13, anchor="end"))
-    return card(840, 214, "".join(body), t, "Project count, activity and languages used")
+        y = gy + 16 + i * 28
+        body.append(sq(lx, y - 10, 11, t["langs"][i]))
+        body.append(text(lx + 20, y, name, t["ink"], 14))
+        body.append(text(rx, y, f"{v / total:.0%}", t["dim"], 14, anchor="end"))
+    return card(w, 294 if phone else 214, "".join(body), t, "Project count, activity and languages used")
 
 
-def activity(t, data):
-    body = [heading(t, "activity", "last 12 months")]
-    days = data.get("days")
-    top = max((n for _, n in days), default=0) if days else 0
-    offset = (dt.date.fromisoformat(days[0][0]).weekday() + 1) % 7 if days else 0
-    for k in range(offset, offset + len(days) if days else 371):
-        n = days[k - offset][1] if days else 0
-        level = 0 if not n else min(4, 1 + int(n / top * 3.99))
-        x, y = 24 + (k // 7) * 15, 52 + (k % 7) * 15
-        body.append(sq(x, y, 12, t["levels"][level], (k // 7) * .03 if level else None))
-    note = f'{data["total"]} contributions' if days else "Fills with real activity on the first workflow run"
-    body.append(text(816, 178, note, t["dim"], 12, anchor="end"))
-    return card(840, 192, "".join(body), t, note)
+def activity(t, data, phone=False):
+    """A year of squares on wide screens, the last six months on phones."""
+    days = data.get("days") or []
+    w = 420 if phone else 840
+    body = [heading(t, "activity", "last 6 months" if phone else "last 12 months")]
+    if not days:
+        body.append(text(24, 70, "Waiting for the first workflow run", t["dim"], 14))
+        return card(w, 100, "".join(body), t, "Activity not loaded yet")
+    top = max(n for _, n in days) or 1
+    offset = (dt.date.fromisoformat(days[0][0]).weekday() + 1) % 7
+    cells = [None] * offset + days
+    weeks = [cells[i:i + 7] for i in range(0, len(cells), 7)]
+    if phone:
+        weeks = weeks[-26:]
+    for c, week in enumerate(weeks):
+        for r, day in enumerate(week):
+            if day is None:
+                continue
+            level = 0 if not day[1] else min(4, 1 + int(day[1] / top * 3.99))
+            body.append(sq(16 + c * 15 if phone else 24 + c * 15, 52 + r * 15, 12, t["levels"][level], c * .03 if level else None))
+    shown = sum(d[1] for week in weeks for d in week if d)
+    note = f"{shown} contributions"
+    body.append(text(w - 24, 180, note, t["dim"], 12, anchor="end"))
+    return card(w, 194, "".join(body), t, note)
 
 
-def project(t, p, i):
-    _, title, desc, tools, _ = p
-    body = [sq(20, 22, 12, t["levels"][4]), text(40, 33, title, t["ink"], 16, 700)]
+def project(t, p):
+    repo, title, desc, tools, month = p
+    shot = base64.b64encode(open(f"shots/{repo}.jpg", "rb").read()).decode()
+    when = dt.datetime.strptime(month, "%Y-%m").strftime("%b %Y")
+    body = [f'<clipPath id="c"><rect x="10" y="10" width="386" height="241" rx="6"/></clipPath>',
+            f'<image x="10" y="10" width="386" height="241" clip-path="url(#c)" href="data:image/jpeg;base64,{shot}"/>',
+            f'<rect x="10" y="10" width="386" height="241" rx="6" fill="none" stroke="{t["line"]}"/>',
+            sq(18, 268, 13, t["levels"][3]), text(40, 280, title, t["ink"], 18, 700),
+            text(390, 280, when, t["dim"], 12, anchor="end")]
     for j, line in enumerate(desc):
-        body.append(text(20, 62 + j * 20, line, t["dim"], 13))
-    body.append(text(20, 124, tools, t["ink"], 12))
-    for k in range(6):
-        body.append(sq(344 + (k % 3) * 14, 20 + (k // 3) * 14, 11, t["levels"][1 + (k * 3 + i) % 4], k * .08 + i * .1))
-    return card(406, 142, "".join(body), t, f"{title}: {' '.join(desc)}")
+        body.append(text(18, 308 + j * 21, line, t["dim"], 15))
+    body.append(text(18, 362, tools, t["ink"], 13))
+    return card(406, 380, "".join(body), t, f"{title}: {' '.join(desc)}")
 
 
 def request(url, payload=None):
@@ -175,33 +184,44 @@ def fetch():
     return {"languages": sorted(sizes.items(), key=lambda kv: -kv[1])[:4], "total": cal["totalContributions"], "days": days}
 
 
-def picture(name, alt, width="100%"):
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
-            f'<img alt="{escape(alt)}" src="assets/{name}-light.svg" width="{width}"></picture>')
+def picture(name, alt, width="100%", phone=True):
+    sources = ""
+    if phone:
+        sources += (f'<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/{name}-phone-dark.svg">'
+                    f'<source media="(max-width: 600px)" srcset="assets/{name}-phone-light.svg">')
+    sources += f'<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+    return f'<picture>{sources}<img alt="{escape(alt)}" src="assets/{name}-light.svg" width="{width}"></picture>'
 
 
 def readme():
-    out = ['<div align="center">', "", picture("hero", "Digital Builds: ideas, code, real solutions"), "",
-           picture("log", "Project history"), "", picture("stack", "HTML, CSS, JavaScript, Three.js, SVG and Python"), "",
-           picture("stats", "Projects, activity and languages"), "", picture("activity", "Contribution activity"), "", "## Projects", ""]
+    out = ['<div align="center">', "",
+           picture("hero", "Digital Builds: ideas, code, real solutions"), "",
+           picture("stack", "HTML, CSS, JavaScript, Three.js, SVG and Python"), "",
+           "## Projects", ""]
     for i, p in enumerate(PROJECTS):
-        out.append(f'<a href="https://{USER}.github.io/{p[0]}/">{picture(f"project-{i}", p[1] + ": " + " ".join(p[2]), "49%")}</a>')
+        card_link = picture(f"project-{i}", p[1] + ": " + " ".join(p[2]), "410", phone=False)
+        out.append(f'<a href="https://{USER}.github.io/{p[0]}/">{card_link}</a>')
     links = " · ".join(f"[{p[1]}](https://github.com/{USER}/{p[0]})" for p in PROJECTS)
-    out += ["", "Select a card to open the live site.", "", f"**Source code:** {links}", "", "</div>", ""]
+    out += ["", "Select a card to open the live site.", "", f"**Source code:** {links}", "",
+            picture("stats", "Projects, contributions and languages"), "",
+            picture("activity", "Contribution activity"), "", "</div>", ""]
     return "\n".join(out)
 
 
 def main():
-    if TOKEN:
-        data = fetch()
-    else:
-        data = json.load(open("seed.json"))
+    data = fetch() if TOKEN else json.load(open("seed.json"))
     os.makedirs("assets", exist_ok=True)
+    for old in os.listdir("assets"):
+        os.remove(f"assets/{old}")
     for mode, t in THEMES.items():
-        cards = {"hero": hero(t), "log": log(t), "stack": stack(t), "stats": stats(t, data), "activity": activity(t, data)}
-        cards.update({f"project-{i}": project(t, p, i) for i, p in enumerate(PROJECTS)})
-        for name, svg in cards.items():
-            open(f"assets/{name}-{mode}.svg", "w").write(svg)
+        for phone in (False, True):
+            tag = f"phone-{mode}" if phone else mode
+            cards = {"hero": hero(t, phone), "stack": stack(t, phone),
+                     "stats": stats(t, data, phone), "activity": activity(t, data, phone)}
+            if not phone:
+                cards.update({f"project-{i}": project(t, p) for i, p in enumerate(PROJECTS)})
+            for name, svg in cards.items():
+                open(f"assets/{name}-{tag}.svg", "w").write(svg)
     open("README.md", "w").write(readme())
 
 
