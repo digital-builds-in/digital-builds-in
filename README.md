@@ -4,10 +4,10 @@
 
 ## About
 
-I build for the browser: an interactive 3D bouquet, study tools for students and clean pages for real services.
-Each project below links to its live site and source code.
+I am Digital Builds, based in India. I build small web apps for the browser: 3D scenes, study tools for students and clean pages for real services.
+I use AI tools, mainly Claude, to write code faster. I set the goal, test the result and decide what ships. Each project below links to its live site and source code, so you can try it yourself.
 
-**Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python
+**Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python (profile scripts)
 
 <div align="center">
 
@@ -28,6 +28,10 @@ Each project below links to its live site and source code.
 Select a card to open the live site.
 
 **Source code:** [Bouquet](https://github.com/digital-builds-in/Bouquet) · [Reaction Garden](https://github.com/digital-builds-in/Reaction-Garden) · [The Quantum Zoo](https://github.com/digital-builds-in/The-Quantum-zoo) · [Almanac](https://github.com/digital-builds-in/Almanac) · [Degree Roadmap](https://github.com/digital-builds-in/Degree-Roadmap-India) · [Sangam Accounting](https://github.com/digital-builds-in/Sangam-premium-webpage) · [Accounting Resume](https://github.com/digital-builds-in/Rohit-Resume)
+
+## How I use AI
+
+I use AI tools, mainly Claude, to write code. I choose what to build, write the goal, test the result and decide what ships. AI helps me build faster. It does not replace testing or judgement.
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stats-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/stats-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="Projects, contributions and languages" src="assets/stats-light.svg" width="100%"></picture>
 
