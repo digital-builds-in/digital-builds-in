@@ -4,7 +4,8 @@
 
 ## About
 
-I am Digital Builds, based in India. I build small web apps for the browser: 3D scenes, study tools for students and clean pages for real services. Each project below links to its live site and source code, so you can try it yourself.
+I am Digital Builds, based in India. I build small web apps for the browser: 3D scenes, study tools for students and clean pages for real services.
+I use AI tools, mainly Claude, to write code faster. I set the goal, test the result and decide what ships. Each project below links to its live site and source code, so you can try it yourself.
 
 **Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python (profile scripts)
 
