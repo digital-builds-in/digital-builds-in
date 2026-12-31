@@ -27,7 +27,7 @@ THEMES = {
 PROJECTS = [
     ("Bouquet", "Bouquet", ["An interactive 3D bouquet with", "a private, encrypted message."], "Three.js, JavaScript", "2026-12"),
     ("Reaction-Garden", "Reaction Garden", ["Class 12 named reactions,", "explained and practised."], "HTML, CSS, JavaScript", "2026-11"),
-    ("The-Quantum-zoo", "The Quantum Zoo", ["The 17 fundamental particles", "in plain words."], "HTML, JavaScript", "2026-10"),
+    ("The-Quantum-zoo", "The Quantum Zoo", ["Particle atlas, experiments", "and lessons in plain words."], "JavaScript, CSS, Python", "2026-10"),
     ("Almanac", "Almanac", ["Searchable stories of", "notable people."], "JavaScript, Wikipedia data", "2026-10"),
     ("Degree-Roadmap-India", "Degree Roadmap", ["Degree pathways in India after", "Class 12 and graduation."], "HTML, CSS, JavaScript", "2026-10"),
     ("Sangam-premium-webpage", "Sangam Accounting", ["Contact page for an accounting", "and tax service."], "HTML, CSS", "2026-10"),
@@ -229,12 +229,12 @@ def readme():
            "## About", "",
            "I am Digital Builds, based in India. I build small web apps for the browser: 3D scenes, study tools for students and clean pages for real services.",
            "I use AI tools, mainly Claude, to write code faster. I set the goal, test the result and decide what ships. Each project below links to its live site and source code, so you can try it yourself.", "",
-           "**Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python (profile scripts)", "",
+           "**Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python (build and profile scripts)", "",
            "## How I use AI", "",
            "I use AI tools, mainly Claude, to write code. I choose what to build, write the goal, test the result and decide what ships. AI helps me build faster. It does not replace testing or judgement.", "",
            '<div align="center">', "",
            picture("steps", "How I work: idea, code, check"), "",
-           picture("stack", "HTML, CSS, JavaScript, Three.js, SVG and Python (profile scripts)"), "",
+           picture("stack", "HTML, CSS, JavaScript, Three.js, SVG and Python (build and profile scripts)"), "",
            "## Selected work", ""]
     for i, p in enumerate(PROJECTS):
         card_link = picture(f"project-{i}", p[1] + ": " + " ".join(p[2]), "410", phone=False)
