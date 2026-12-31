@@ -7,7 +7,7 @@
 I am Digital Builds, based in India. I build small web apps for the browser: 3D scenes, study tools for students and clean pages for real services.
 I use AI tools, mainly Claude, to write code faster. I set the goal, test the result and decide what ships. Each project below links to its live site and source code, so you can try it yourself.
 
-**Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python (profile scripts)
+**Tech:** HTML, CSS, JavaScript, Three.js, SVG, Python (build and profile scripts)
 
 ## How I use AI
 
@@ -17,13 +17,13 @@ I use AI tools, mainly Claude, to write code. I choose what to build, write the 
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/steps-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/steps-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg"><img alt="How I work: idea, code, check" src="assets/steps-light.svg" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="HTML, CSS, JavaScript, Three.js, SVG and Python (profile scripts)" src="assets/stack-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="HTML, CSS, JavaScript, Three.js, SVG and Python (build and profile scripts)" src="assets/stack-light.svg" width="100%"></picture>
 
 ## Selected work
 
 <a href="https://digital-builds-in.github.io/Bouquet/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-0-dark.svg"><img alt="Bouquet: An interactive 3D bouquet with a private, encrypted message." src="assets/project-0-light.svg" width="410"></picture></a>
 <a href="https://digital-builds-in.github.io/Reaction-Garden/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg"><img alt="Reaction Garden: Class 12 named reactions, explained and practised." src="assets/project-1-light.svg" width="410"></picture></a>
-<a href="https://digital-builds-in.github.io/The-Quantum-zoo/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg"><img alt="The Quantum Zoo: The 17 fundamental particles in plain words." src="assets/project-2-light.svg" width="410"></picture></a>
+<a href="https://digital-builds-in.github.io/The-Quantum-zoo/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg"><img alt="The Quantum Zoo: Particle atlas, experiments and lessons in plain words." src="assets/project-2-light.svg" width="410"></picture></a>
 <a href="https://digital-builds-in.github.io/Almanac/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg"><img alt="Almanac: Searchable stories of notable people." src="assets/project-3-light.svg" width="410"></picture></a>
 <a href="https://digital-builds-in.github.io/Degree-Roadmap-India/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg"><img alt="Degree Roadmap: Degree pathways in India after Class 12 and graduation." src="assets/project-4-light.svg" width="410"></picture></a>
 <a href="https://digital-builds-in.github.io/Sangam-premium-webpage/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-5-dark.svg"><img alt="Sangam Accounting: Contact page for an accounting and tax service." src="assets/project-5-light.svg" width="410"></picture></a>
